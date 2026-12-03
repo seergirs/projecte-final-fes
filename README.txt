@@ -1,0 +1,1 @@
+README del projecte final de Fonaments del Software
