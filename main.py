@@ -19,15 +19,38 @@ class Paquet:
 
     def __init__(self, id_paquet, origen, desti):
         # Llança ValueError si alguna IP és incorrecta
-        self.id = int(id_paquet)
+        self.id = str(id_paquet).strip()
         self.origen = ipaddress.ip_address(origen)
         self.desti = ipaddress.ip_address(desti)
 
 
 def llegir_csv(nom_fitxer):
-    # Retorna les files del CSV com a llista de diccionaris.
+    # Llegeix CSV separats per comes o punt i coma i normalitza les capçaleres.
+    equivalencies = {
+        "xarxa_desti": "xarxa",
+        "next_hop": "next_hop",
+        "interficie": "interficie",
+        "id_paquet": "id",
+        "ip_origen": "ip_origen",
+        "ip_destinacio": "ip_desti",
+    }
     with open(nom_fitxer, encoding="utf-8", newline="") as fitxer:
-        files = list(csv.DictReader(fitxer))
+        mostra = fitxer.read(4096)
+        fitxer.seek(0)
+        separador = ";" if ";" in mostra.partition("\n")[0] else ","
+        lector = csv.DictReader(fitxer, delimiter=separador)
+        camps = [
+            equivalencies.get(
+                camp.strip().lstrip("#").strip().casefold(),
+                camp.strip().lstrip("#").strip().casefold(),
+            )
+            for camp in lector.fieldnames or []
+        ]
+        files = [
+            {camp: (valor or "").strip() for camp, valor in zip(camps, fila.values())}
+            for fila in lector
+            if fila and any(valor and valor.strip() for valor in fila.values())
+        ]
     if len(files) == 0:
         raise ValueError(f"{nom_fitxer} està buit")
     return files
@@ -124,8 +147,8 @@ def main():
     if args == ["proves"]:
         executar_proves()
         return
-    fitxer_rutes = args[0] if len(args) > 0 else "dades/routes.csv"
-    fitxer_paquets = args[1] if len(args) > 1 else "dades/paquets.csv"
+    fitxer_rutes = args[0] if len(args) > 0 else "taula_encaminament.txt"
+    fitxer_paquets = args[1] if len(args) > 1 else "llista_paquets.txt"
     sortida = args[2] if len(args) > 2 else "resultats.csv"
     llindar = float(args[3]) if len(args) > 3 else 50.0
 
