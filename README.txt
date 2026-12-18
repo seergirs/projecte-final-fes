@@ -16,12 +16,15 @@ El programa llegeix taula_encaminament.txt i llista_paquets.txt, que han de
 ser a la mateixa carpeta. Els camps se separen amb punt i coma (;), les línies
 que comencen per # es consideren capçalera i les línies buides s'ignoren.
 Els resultats es desen a resultats.csv.
- 
+Hem agut d'afegir i modificar els moduls previstos a l'inici del projecte. 
  
 PROVES
  
     python proves.py
  
+Amb motiu de desenvolupar l'algoritme del fitexer proves 
+ens hem recolsat en inteligencia artificial, sobretot per informar-nos com 
+podiem realitzar proves de la nostre execució principal.
 Comproven la regla del prefix més llarg, la ruta per defecte, el rebuig d'IP
 incorrectes, el cas sense cap ruta possible i el recompte de càrrega.
  
