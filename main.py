@@ -1,1 +1,0 @@
-#Aquí anirà el main.py amb el codi del nostre projecte.
