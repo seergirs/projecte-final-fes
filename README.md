@@ -55,5 +55,5 @@ Durant el desenvolupament hem hagut de modificar el disseny previst a la L2:
 
 ## Ús d'intel·ligència artificial
 
-Hem utilitzat eines d'intel·ligència artificial, sobretot per informar-nos de com podíem fer les proves de l'execució principal i desenvolupar el fitxer `proves.py`. Hem revisat i comprès el codi resultant.
+Hem utilitzat eines d'intel·ligència artificial, per informar-nos de com podíem fer les proves de l'execució principal i desenvolupar el fitxer `proves.py`. 
  
